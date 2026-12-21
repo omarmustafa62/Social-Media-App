@@ -32,6 +32,8 @@ jobs:
         run: npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Add SPA route fallback
         run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
