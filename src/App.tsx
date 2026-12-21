@@ -44,7 +44,9 @@ function App() {
       {path : "register" , element : <ReverseProtectedRoute><Register /></ReverseProtectedRoute>},
     ]},
 
-  ])
+  ], {
+    basename: import.meta.env.BASE_URL,
+  })
 
   return (
     <>
