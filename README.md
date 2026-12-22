@@ -1,77 +1,45 @@
-# Social-Media-App
+# Social Media App — Flux
 
-## React + TypeScript + Vite
+A social feed application built with React, TypeScript and Vite on top of a REST API. Users sign up, sign in, publish text and image posts, comment, like and share, follow other users, and manage their profile.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Live demo:** https://social-media-app-fawn-ten.vercel.app
 
-Currently, two official plugins are available:
+## Highlights
+- Sign up and sign in against a REST API, with the token kept in the browser and protected routes sending signed-out visitors to the login page
+- Feed of the latest posts, with the author, time, text and image
+- Create a post with text, an image, or both
+- Edit and delete your own posts
+- Like, share and comment on posts, and delete your own comments
+- Profile page with your own posts, profile photo upload, follow and unfollow, and password change
+- Server state handled with TanStack Query, with loading, error and retry states on every request
+- Forms validated with React Hook Form and Zod
+- Dark and light theme, an offline banner, and a 404 page
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Built With
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- TanStack Query and axios
+- React Hook Form and Zod
+- react-hot-toast and react-icons
 
-## React Compiler
+## Run Locally
+Install the dependencies and start the dev server:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The app talks to a hosted REST API, so it needs an internet connection.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Project Structure
+- `src/Pages/` — Home, Profile, Login, Register, PostDetails, NotFound and ErrorFound
+- `src/Components/` — posts, comments, follow button, profile photo, password change and the protected route wrappers
+- `src/Context/` — auth context and token handling
+- `src/Types/` and `src/schemas/` — TypeScript types and Zod schemas
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+> The app runs against a public training API shared with other learners, so the feed shows their posts as well as your own.
 
-```
+Created by **Omar Mustafa**.
